@@ -173,8 +173,8 @@
   /* top-level switch: the forecast (hours, then days) or the comparison */
   /* the gap under the buttons lives on the panels, so all three start alike */
   .viewsbar { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap;
-              flex-wrap: wrap; padding: 0 18px; }
-  .views { -webkit-flex: 1; flex: 1; min-height: 0; padding-top: 16px;
+              flex-wrap: wrap; gap: 16px; padding: 0 18px; }
+  .views { -webkit-flex: 1; flex: 1; min-height: 0;
            display: -webkit-flex; display: flex;
            -webkit-flex-direction: column; flex-direction: column; }
 
@@ -241,9 +241,8 @@
   th:first-child { text-align: left; padding-left: 2px; }
 
   .cmp { display: none; padding: 0 14px; }
-  .cmp.on { display: -webkit-flex; display: flex; -webkit-flex: 1; flex: 1;
+  .cmp.on { display: -webkit-flex; display: flex; -webkit-flex: 1; flex: 1; padding-top: 16px;
             min-height: 0; -webkit-flex-direction: column; flex-direction: column; }
-  #panel-byhour.on { padding-top: 16px; }
   .ctwrap { -webkit-flex: 1; flex: 1; min-height: 0; overflow-y: auto;
             -webkit-overflow-scrolling: touch; }
   .mstats { display: none; -webkit-flex-wrap: wrap;
