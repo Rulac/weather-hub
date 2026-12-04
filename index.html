@@ -172,8 +172,9 @@
 
   /* top-level switch: the forecast (hours, then days) or the comparison */
   /* the gap under the buttons lives on the panels, so all three start alike */
-  .viewsbar { padding: 0 18px; }
-  .views { -webkit-flex: 1; flex: 1; min-height: 0;
+  .viewsbar { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap;
+              flex-wrap: wrap; padding: 0 18px; }
+  .views { -webkit-flex: 1; flex: 1; min-height: 0; padding-top: 16px;
            display: -webkit-flex; display: flex;
            -webkit-flex-direction: column; flex-direction: column; }
 
@@ -245,9 +246,10 @@
   #panel-byhour.on { padding-top: 16px; }
   .ctwrap { -webkit-flex: 1; flex: 1; min-height: 0; overflow-y: auto;
             -webkit-overflow-scrolling: touch; }
-  .mstats { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap;
+  .mstats { display: none; -webkit-flex-wrap: wrap;
             flex-wrap: wrap; -webkit-align-items: baseline; align-items: baseline;
             font-size: 15px; color: #7f7f7f; margin: 10px 0; }
+  .mstats.on { display: -webkit-flex; display: flex; }
   .mstats b { color: #e8eef7; font-weight: 600; font-size: 16px; }
   .mstats .stat { white-space: nowrap; }
   .mstats .sp { width: 12px; }
@@ -477,6 +479,7 @@
       <button type="button" data-panel="byhour"></button>
       <button type="button" data-panel="byday"></button>
     </div>
+    <div class="mstats" id="month-stats"></div>
   </div>
 
   <div class="views" id="views">
@@ -498,7 +501,6 @@
     </div>
 
     <div class="cmp" id="panel-byday">
-      <div class="mstats" id="month-stats"></div>
       <div class="ctwrap">
         <div class="hscroll">
           <table class="ct" id="day-table">
@@ -2253,6 +2255,7 @@
     $("panel-forecast").className = "forecast" + (show === "hours" ? " on" : "");
     $("panel-byhour").className = "cmp" + (show === "byhour" ? " on" : "");
     $("panel-byday").className = "cmp" + (show === "byday" ? " on" : "");
+    $("month-stats").className = "mstats" + (show === "byday" ? " on" : "");
     var buttons = $("panel-switch").getElementsByTagName("button");
     for (i = 0; i < buttons.length; i++) {
       value = buttons[i].getAttribute("data-panel");
